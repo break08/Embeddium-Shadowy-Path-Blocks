@@ -1,6 +1,8 @@
 package rynnavinx.sspb.client.render.model;
+
+import net.minecraft.client.render.model.BakedModel;
+
 import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
-import net.minecraft.client.resources.model.BakedModel;
 
 
 public class SSPBBakedModel extends ForwardingBakedModel {

@@ -1,6 +1,7 @@
 package rynnavinx.sspb.mixin;
 
-import net.minecraftforge.fml.loading.LoadingModList;
+import net.fabricmc.loader.api.FabricLoader;
+
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -22,7 +23,7 @@ public class SSPBMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if(mixinClassName.equals("rynnavinx.sspb.mixin.minecraft.MixinModelLoader")) {
-            if(LoadingModList.get().getModFileById("indium") != null) {
+            if(FabricLoader.getInstance().isModLoaded("indium")) {
                 SSPBClientMod.LOGGER.info("[SSPB] Indium detected. Option to toggle vanilla path block lighting will be enabled unless modded dirt path rendering is detected");
                 return true;
             }

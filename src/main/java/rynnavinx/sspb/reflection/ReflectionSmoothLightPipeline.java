@@ -1,9 +1,9 @@
 package rynnavinx.sspb.reflection;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-
 import java.lang.reflect.Method;
+
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 
 
 public class ReflectionSmoothLightPipeline {

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "sspb",
+  "version": "${version}",
+  "name": "Embeddium Shadowy Path Blocks",
+  "description": "ESPB reintroduces vanilla-like smooth lighting to non-full blocks (e.g. dirt paths and how they have dark shading when directly next to a full block) when using Embeddium.",
+  "authors": [
+    "break08",
+    "Rynnavinx"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/embeddium-shadowy-path-blocks-espb",
+    "sources": "https://github.com/break08/Embeddium-Shadowy-Path-Blocks",
+    "issues": "https://github.com/break08/Embeddium-Shadowy-Path-Blocks/issues"
+  },
+  "license": "LGPLv3",
+  "icon": "assets/sspb/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "rynnavinx.sspb.client.SSPBClientMod"
+    ]
+  },
+  "mixins": [
+    "sspb.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.12.10",
+    "java": ">=17",
+    "embeddium":"*"
+  }
+}
