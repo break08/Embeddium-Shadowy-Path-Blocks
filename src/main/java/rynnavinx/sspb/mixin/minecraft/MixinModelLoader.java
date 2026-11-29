@@ -1,22 +1,15 @@
 package rynnavinx.sspb.mixin.minecraft;
 
 import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
-import net.minecraft.client.render.model.BakedModel;
-import net.minecraft.client.render.model.ModelLoader;
-import net.minecraft.client.render.model.SpriteAtlasManager;
-import net.minecraft.client.texture.Sprite;
-import net.minecraft.client.texture.TextureManager;
-import net.minecraft.client.util.ModelIdentifier;
-import net.minecraft.client.util.SpriteIdentifier;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage;
+import net.minecraft.client.resources.model.*;
+import net.minecraft.resources.ResourceLocation;
 
-import net.minecraft.util.profiler.Profiler;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import rynnavinx.sspb.client.SSPBClientMod;
 import rynnavinx.sspb.client.gui.SSPBGameOptionPages;
 import rynnavinx.sspb.client.render.model.SSPBBakedModel;
@@ -27,21 +20,21 @@ import java.util.function.BiFunction;
 import static rynnavinx.sspb.client.SSPBClientMod.LOGGER;
 
 
-@Mixin(ModelLoader.class)
+@Mixin(ModelBakery.class)
 public class MixinModelLoader {
 
     @Final @Shadow
-    private Map<Identifier, BakedModel> bakedModels;
+    private Map<ResourceLocation, BakedModel> bakedTopLevelModels;
 
 
     @Unique
-    private void wrapDirtPathModel(){
-        ModelIdentifier id = new ModelIdentifier("minecraft", "dirt_path", "");
-        BakedModel originalBakedModel = bakedModels.get(id);
+    private void embeddium_shadowy_path_blocks$wrapDirtPathModel(){
+        ModelResourceLocation id = new ModelResourceLocation("minecraft", "dirt_path", "");
+        BakedModel originalBakedModel = bakedTopLevelModels.get(id);
         if(originalBakedModel != null){
             // wrap if not using frapi
             if(!(originalBakedModel instanceof FabricBakedModel) || ((FabricBakedModel) originalBakedModel).isVanillaAdapter()){
-                bakedModels.replace(id, new SSPBBakedModel(originalBakedModel, SSPBClientMod.options().vanillaPathBlockLighting));
+                bakedTopLevelModels.replace(id, new SSPBBakedModel(originalBakedModel, SSPBClientMod.options().vanillaPathBlockLighting));
                 SSPBGameOptionPages.setVanillaPathBlockLightingOptEnabled(true);
                 LOGGER.info("[SSPB] Option to toggle vanilla path block lighting is enabled");
             }
@@ -56,11 +49,8 @@ public class MixinModelLoader {
         }
     }
 
-
-
-    @SuppressWarnings({"MixinAnnotationTarget", "UnresolvedMixinReference"}) // Suppress because the method is not in this project's MC version. Compiler still complains though...
-    @Inject(method = "method_45876(Ljava/util/function/BiFunction;)V", at = @At(value = "INVOKE", target = "Ljava/util/Set;forEach(Ljava/util/function/Consumer;)V", shift = At.Shift.AFTER), require = 0)
-    private void wrapDirtPathModel1_19_3(BiFunction<Identifier, SpriteIdentifier, Sprite> spriteLoader, CallbackInfo ci){
-        wrapDirtPathModel();
+    @Inject(method = "bakeModels", at = @At(value = "INVOKE", target = "Ljava/util/Set;forEach(Ljava/util/function/Consumer;)V", shift = At.Shift.AFTER), require = 0)
+    private void wrapDirtPathModel1_19_3(BiFunction<ResourceLocation, Material, LazyLoadedImage> spriteLoader, CallbackInfo ci){
+        embeddium_shadowy_path_blocks$wrapDirtPathModel();
     }
 }
