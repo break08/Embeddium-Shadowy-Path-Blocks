@@ -27,6 +27,6 @@
   "depends": {
     "fabricloader": ">=0.12.10",
     "java": ">=17",
-    "embeddium":"*"
+    "embeddium":">=0.3.20"
   }
 }

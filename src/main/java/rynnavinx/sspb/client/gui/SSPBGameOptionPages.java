@@ -24,7 +24,7 @@ public class SSPBGameOptionPages {
 
     private static final SSPBOptionsStorage sspbOpts = new SSPBOptionsStorage();
 
-    private static boolean vanillaPathBlockLightingOptEnabled = FabricLoader.getInstance().isModLoaded("indium");
+    private static boolean vanillaPathBlockLightingOptEnabled = true;
 
 
     public static OptionPage sspb() {
@@ -58,6 +58,6 @@ public class SSPBGameOptionPages {
     }
 
     public static void setVanillaPathBlockLightingOptEnabled(boolean isEnabled){
-        vanillaPathBlockLightingOptEnabled = isEnabled;
+        vanillaPathBlockLightingOptEnabled = true;
     }
 }
