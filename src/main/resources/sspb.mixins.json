@@ -1,20 +1,21 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "rynnavinx.sspb.mixin",
+  "package": "rynnavinx.sspb.common.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "sspb.refmap.json",
   "mixins": [
-    "sodium.SmoothLightPipelineMixin"
+    "sodium.SmoothLightPipelineMixin",
+    "sodium.SodiumOptionsGUIMixin"
   ],
   "client": [
-    "minecraft.MixinModelLoader",
-    "sodium.MixinSodiumOptionsGUI"
+    "minecraft.AmbientOcclusionFaceAccessor",
+    "minecraft.ModelBlockRendererAccessor",
+    "minecraft.frapi.ModelBlockRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "plugin": "rynnavinx.sspb.mixin.SSPBMixinPlugin",
   "overwrites": {
     "requireAnnotations": true
   }

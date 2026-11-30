@@ -1,17 +1,20 @@
-package rynnavinx.sspb.client.gui;
+package rynnavinx.sspb.common.client.options.legacy;
 
 import com.google.common.collect.ImmutableList;
 
-import me.jellysquid.mods.sodium.client.gui.options.OptionFlag;
-import me.jellysquid.mods.sodium.client.gui.options.OptionGroup;
-import me.jellysquid.mods.sodium.client.gui.options.OptionImpl;
-import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
-import me.jellysquid.mods.sodium.client.gui.options.control.ControlValueFormatter;
-import me.jellysquid.mods.sodium.client.gui.options.control.SliderControl;
-import me.jellysquid.mods.sodium.client.gui.options.control.TickBoxControl;
-
 import net.minecraft.network.chat.Component;
-import rynnavinx.sspb.client.gui.options.storage.SSPBOptionsStorage;
+
+import net.minecraft.resources.ResourceLocation;
+import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.embeddium.api.options.control.ControlValueFormatter;
+import org.embeddedt.embeddium.api.options.control.SliderControl;
+import org.embeddedt.embeddium.api.options.control.TickBoxControl;
+import org.embeddedt.embeddium.api.options.structure.OptionFlag;
+import org.embeddedt.embeddium.api.options.structure.OptionGroup;
+import org.embeddedt.embeddium.api.options.structure.OptionImpl;
+import org.embeddedt.embeddium.api.options.structure.OptionPage;
+import rynnavinx.sspb.common.client.SSPBClientMod;
+import rynnavinx.sspb.common.client.options.SSPBOptions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,20 +24,21 @@ public class SSPBGameOptionPages {
 
     private static final SSPBOptionsStorage sspbOpts = new SSPBOptionsStorage();
 
-    private static boolean vanillaPathBlockLightingOptEnabled = true;
-
 
     public static OptionPage sspb() {
         List<OptionGroup> groups = new ArrayList<>();
         groups.add(OptionGroup.createBuilder()
+                .setId(ResourceLocation.fromNamespaceAndPath("ssbp", "mgroup"))
                 .add(OptionImpl.createBuilder(int.class, sspbOpts)
+                        .setId(ResourceLocation.fromNamespaceAndPath("sspb", "shadowyness"))
                         .setName(Component.translatable("sspb.options.shadowyness.name"))
                         .setTooltip(Component.translatable("sspb.options.shadowyness.tooltip"))
                         .setControl(option -> new SliderControl(option, 0, 100, 1, ControlValueFormatter.percentage()))
-                        .setBinding(SSPBGameOptions::updateShadowyness, opts -> opts.shadowynessPercent)
+                        .setBinding(SSPBOptions::updateShadowyness, opts -> opts.shadowynessPercent)
                         .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
                         .build())
                 .add(OptionImpl.createBuilder(boolean.class, sspbOpts)
+                        .setId(ResourceLocation.fromNamespaceAndPath("sspb", "onlyaffectpathblocks"))
                         .setName(Component.translatable("sspb.options.onlyaffectpathblocks.name"))
                         .setTooltip(Component.translatable("sspb.options.onlyaffectpathblocks.tooltip"))
                         .setControl(TickBoxControl::new)
@@ -42,19 +46,15 @@ public class SSPBGameOptionPages {
                         .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
                         .build())
                 .add(OptionImpl.createBuilder(boolean.class, sspbOpts)
+                        .setId(ResourceLocation.fromNamespaceAndPath("sspb", "vanillapathblocklighting"))
                         .setName(Component.translatable("sspb.options.vanillapathblocklighting.name"))
                         .setTooltip(Component.translatable("sspb.options.vanillapathblocklighting.tooltip"))
                         .setControl(TickBoxControl::new)
                         .setBinding((opts, value) -> opts.vanillaPathBlockLighting = value, opts -> opts.vanillaPathBlockLighting)
-                        .setFlags(OptionFlag.REQUIRES_ASSET_RELOAD)
-                        .setEnabled(vanillaPathBlockLightingOptEnabled)
+                        .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
                         .build())
                 .build());
 
-        return new OptionPage(Component.translatable("sspb.pages.sspb_page.name"), ImmutableList.copyOf(groups));
-    }
-
-    public static void setVanillaPathBlockLightingOptEnabled(boolean isEnabled){
-        vanillaPathBlockLightingOptEnabled = true;
+        return new OptionPage(OptionIdentifier.create(ResourceLocation.fromNamespaceAndPath(SSPBClientMod.MOD_ID, "config")),Component.translatable("sspb.pages.sspb_page.name"), ImmutableList.copyOf(groups));
     }
 }
